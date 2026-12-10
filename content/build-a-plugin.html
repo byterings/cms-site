@@ -7,20 +7,19 @@ description: Write a ByteContent plugin step by step - a manifest, a register fu
 
 <div class="callout">
   <strong>How plugins run</strong>
-  <p>Plugins are trusted code installed on the server by an administrator and enabled per workspace. They receive record data only - no database access - and every change they return is validated like user input. See the <a href="./plugin-sdk.html">Plugin SDK reference</a> for the full contract.</p>
+  <p>Plugins are trusted code installed on the server by an administrator and enabled per workspace. They run with the API process privileges. Returned field changes are validated against the entity schema. See the <a href="./plugin-sdk.html">Plugin SDK reference</a> for the full contract.</p>
 </div>
 
 <h2>1. Prepare the content model</h2>
 <p>Install the <a href="./cms-template.html">CMS template</a>, then add an <strong>Integer</strong> field with the key <code>readingTime</code> to the <code>article</code> entity in the Admin Studio.</p>
 
 <h2>2. Create the plugin folder</h2>
-<p>Plugins live in the server's plugins directory (<code>plugins/</code> in the project, or the folder set in <code>PLUGINS_DIR</code>). Each plugin is a folder with a manifest and a module:</p>
+<p>Create a source folder outside your active plugins directory. The CLI will install the manifest and module into the project:</p>
 
 ```text
-plugins/
-  reading-time/
-    plugin.json
-    index.js
+reading-time/
+  plugin.json
+  index.js
 ```
 
 <h2>3. Write the manifest</h2>
@@ -46,7 +45,7 @@ plugins/
 
 const WORDS_PER_MINUTE = 220;
 
-/** @param {import('@bytecontent/contracts').PluginApi} api */
+/** @param {import('@byterings-dev/contracts').PluginApi} api */
 function register(api) {
   const readingTime = ({ fields, data }) => {
     if (!fields.includes('readingTime') || typeof data.body !== 'string') return;
@@ -67,9 +66,15 @@ module.exports = { register };
   <li>Throwing an error rejects the change; the API answers <code>422 PLUGIN_REJECTED</code> with your message.</li>
 </ul>
 
-<h2>5. Load and enable it</h2>
+<h2>5. Install and enable it</h2>
+<p>Run this from your ByteContent installation directory and review the trust prompt:</p>
+
+```bash
+bytecontent plugin:install ../reading-time
+```
+
 <ol class="steps">
-  <li>Restart the API. The log shows <code>Loaded plugin reading-time@1.0.0</code>, or the reason it failed to load.</li>
+  <li>The CLI restarts the API on prebuilt Docker servers. For a native checkout, restart the API process. For an editable Docker project, run <code>docker compose --env-file .env -f docker-compose.source.yml restart api</code>. The log shows <code>Loaded plugin reading-time@1.0.0</code>, or the reason it failed to load.</li>
   <li>In the Admin Studio, open <strong>Templates &amp; plugins</strong> and enable <strong>Reading time</strong> for the workspace. The change is recorded in the audit log.</li>
   <li>Create or edit an article: <code>readingTime</code> is filled in automatically.</li>
 </ol>
@@ -95,4 +100,4 @@ api.on('record.afterUpdate', async ({ entity, recordId, data }) => {
 </ul>
 
 <h2>Share it</h2>
-<p>Publish the plugin on GitHub or npm, or submit it to the <a href="site:/marketplace/publish/">ByteContent marketplace</a> as a free or paid plugin.</p>
+<p>Share the plugin source for others to review and install with <code>bytecontent plugin:install</code>. See <a href="site:/marketplace/publish/">the publisher page</a> for the status of public submissions.</p>

@@ -6,7 +6,7 @@ import { siteConfig } from '@/site.config';
 
 export const metadata: Metadata = {
   title: 'Pricing',
-  description: 'ByteContent is free and open source. Pay only for the plugins and services you choose.',
+  description: 'ByteContent is free and open source to self-host. Hosted Cloud and marketplace purchases are planned.',
   alternates: { canonical: '/pricing/' },
 };
 
@@ -24,11 +24,11 @@ interface Plan {
 const FAQ = [
   {
     q: 'Is ByteContent really free?',
-    a: 'Yes. The core, Admin Studio, SDK, CLI and first-party free plugins are MIT licensed. Use them for any project, including commercial ones, with no limits on users, workspaces or content.',
+    a: 'Yes. The core, Admin Studio, SDK, CLI and first-party free plugins are MIT licensed. Use them for any project, including commercial ones. You cover your own hosting costs.',
   },
   {
     q: 'What do I pay for?',
-    a: 'Only for what you choose: paid marketplace plugins and templates, and in future the hosted Cloud and Enterprise support. Self-hosting the core is free.',
+    a: 'ByteRings charges no software licence fee for self-hosting the beta. You pay your own hosting costs. Paid marketplace items and hosted Cloud are planned.',
   },
   {
     q: 'Can I use ByteContent for client projects?',
@@ -40,7 +40,7 @@ const FAQ = [
   },
   {
     q: 'How are paid plugins licensed?',
-    a: 'Each paid item shows its licence and price on its listing. Prices shown today are indicative until the marketplace opens.',
+    a: 'Current paid listings show indicative prices. Licensing and purchase details will be published when checkout opens.',
   },
   {
     q: 'When will ByteContent Cloud be available?',
@@ -57,7 +57,7 @@ export default function PricingPage() {
       period: 'forever',
       description: 'The complete open-source CMS, self-hosted on your infrastructure.',
       features: [
-        'Unlimited workspaces, users and content',
+        'Single or multi-tenant installation',
         'Admin Studio, REST and public APIs',
         'Multi-tenancy with row-level security',
         'SDK, CLI and schema as code',
@@ -69,15 +69,16 @@ export default function PricingPage() {
     },
     {
       name: 'Marketplace',
-      price: 'Pay per item',
+      price: 'Planned',
       period: '',
-      description: 'Add the paid plugins and templates you need, nothing more.',
-      features: ['Free and paid plugins', 'Starter templates', 'Reviewed for security', 'Updates during your licence'],
+      description: 'Browse the official plugin and template today. Paid listings are previews.',
+      features: ['Official publishing plugin', 'Headless CMS template', 'Preview listings for planned extensions'],
       cta: { label: 'Browse the marketplace', href: '/marketplace/' },
+      soon: true,
     },
     {
       name: 'Cloud',
-      price: 'Coming soon',
+      price: 'Planned',
       period: '',
       description: 'ByteContent hosted and operated by ByteRings.',
       features: ['Managed updates and backups', 'Global media delivery', 'Monitoring and uptime', 'Usage-based plans'],
@@ -86,18 +87,19 @@ export default function PricingPage() {
     },
     {
       name: 'Enterprise',
-      price: 'Custom',
+      price: 'Planned',
       period: '',
       description: 'For organisations with security, compliance and support needs.',
       features: ['SSO and audit log export', 'Support and response times', 'Architecture and migration help', 'Custom terms'],
       cta: { label: 'Contact us', href: contactHref, external: contactHref.startsWith('mailto:') },
+      soon: true,
     },
   ];
 
   return (
     <>
-      <PageHero eyebrow="Pricing" title="Free and open source. Pay only for what you add.">
-        <p>The full CMS costs nothing to run yourself. Extend it with paid plugins, or let us host it for you later.</p>
+      <PageHero eyebrow="Pricing" title="Free and open source to self-host">
+        <p>The self-hosted beta is available today. Paid marketplace purchases, hosted Cloud and Enterprise offerings are planned.</p>
       </PageHero>
       <section className="section tight">
         <div className="container">

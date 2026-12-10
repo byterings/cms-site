@@ -33,6 +33,7 @@ export interface Listing {
   /** How to install it today (available listings only). */
   install?: string;
   docs?: string;
+  releaseCatalog?: string;
   tags: string[];
   featured?: boolean;
 }
@@ -59,8 +60,8 @@ const listings: Listing[] = [
     kind: 'plugin',
     tagline: 'Sets the publish date and fills SEO titles automatically.',
     description: [
-      'The publishing helpers plugin ships with ByteContent and works with the CMS template. When an article or page is published for the first time it sets publishedAt, and when the SEO title is empty it fills it from the title.',
-      'It is a reference for trusted plugins: it only receives record data, returns field changes that the platform validates like any user input, and runs with a time limit.',
+      'The official publishing helpers plugin works with the CMS template. When an article or page is published for the first time it sets publishedAt, and when the SEO title is empty it fills it from the title.',
+      'Its hooks receive record data and return field changes that ByteContent validates against the entity schema.',
     ],
     category: 'Content',
     icon: 'zap',
@@ -68,7 +69,7 @@ const listings: Listing[] = [
     author: BYTERINGS,
     status: 'available',
     version: '1.0.0',
-    updated: '2026-11-14',
+    updated: '2026-12-08',
     features: [
       'Sets publishedAt on first publish',
       'Fills an empty SEO title from the title (70 characters)',
@@ -76,7 +77,8 @@ const listings: Listing[] = [
       'Enable per workspace in Admin Studio → Templates & plugins',
     ],
     capabilities: ['records:modify', 'records:observe'],
-    install: 'Included. Enable it in Admin Studio → Templates & plugins.',
+    install: 'If the plugin is already loaded, enable it under Templates & plugins in Admin Studio. Otherwise, use bytecontent marketplace:install cms-publishing 1.0.0 from the installation directory, then enable it in Studio.',
+    releaseCatalog: 'https://github.com/byterings/byteringscms/releases/download/v0.1.7/plugin-registry.json',
     docs: '/docs/templates-plugins/',
     tags: ['publishing', 'seo', 'workflow'],
     featured: true,
@@ -146,11 +148,11 @@ const listings: Listing[] = [
   },
   {
     slug: 'scheduled-publishing',
-    name: 'Scheduled publishing',
+    name: 'Publishing calendar',
     kind: 'plugin',
     tagline: 'Publish and unpublish content at a set date and time.',
     description: [
-      'Plan launches and embargoes: choose when an entry goes live and when it is taken down. A calendar shows everything that is scheduled across the workspace.',
+      'This planned extension adds a calendar and timed unpublishing. The CMS already supports scheduling approved versions for publication.',
     ],
     category: 'Content',
     icon: 'clock',
@@ -166,16 +168,16 @@ const listings: Listing[] = [
     slug: 'content-versions',
     name: 'Content versions',
     kind: 'plugin',
-    tagline: 'Full version history with side-by-side diffs and restore.',
+    tagline: 'Compare content revisions side by side and configure retention.',
     description: [
-      'Every save becomes a version. Compare any two versions field by field and restore an earlier one in a click, with the change recorded in the audit log.',
+      'Every save becomes a version. ByteContent already stores revisions and supports restoring them. This planned extension adds field-by-field comparison and configurable retention.',
     ],
     category: 'Content',
     icon: 'branch',
     price: { type: 'paid', amount: 79, currency: 'USD', period: 'year' },
     author: BYTERINGS,
     status: 'coming-soon',
-    features: ['Unlimited versions', 'Field-level diffs', 'One-click restore', 'Retention settings'],
+    features: ['Side-by-side comparison', 'Field-level diffs', 'Retention settings'],
     capabilities: ['records:observe'],
     tags: ['history', 'diff', 'restore'],
   },

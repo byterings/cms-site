@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { siteConfig } from '@/site.config';
 
 function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
@@ -104,9 +105,11 @@ export function CodeTabs({ tabs, group }: { tabs: CodeTab[]; group?: string }) {
   );
 }
 
+const installArgs = `create-bytecontent@${siteConfig.releaseVersion} my-cms`;
+
 export const INSTALL_TABS: CodeTab[] = [
-  { label: 'npm', code: 'npx create-bytecontent@latest my-cms', lang: 'bash' },
-  { label: 'pnpm', code: 'pnpm create bytecontent my-cms', lang: 'bash' },
-  { label: 'yarn', code: 'yarn create bytecontent my-cms', lang: 'bash' },
-  { label: 'bun', code: 'bun create bytecontent my-cms', lang: 'bash' },
+  { label: 'npm', code: `npx ${installArgs}`, lang: 'bash' },
+  { label: 'pnpm', code: `pnpm dlx ${installArgs}`, lang: 'bash' },
+  { label: 'yarn', code: `yarn dlx ${installArgs}`, lang: 'bash' },
+  { label: 'bun', code: `bunx ${installArgs}`, lang: 'bash' },
 ];

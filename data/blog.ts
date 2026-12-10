@@ -20,7 +20,7 @@ const posts: Post[] = [
     tags: ['announcement'],
     body: `
 <p class="lead">Today we are introducing ByteContent, an open-source, metadata-driven headless CMS from ByteRings.</p>
-<p>Most content platforms are designed for one team and one website. Agencies, SaaS products and larger organisations end up running many copies, or stretching one installation with conventions and hope. ByteContent starts from the other end: one installation can serve one workspace or thousands, each isolated by PostgreSQL row-level security.</p>
+<p>Most content platforms are designed for one team and one website. Agencies, SaaS products and larger organisations end up running many copies, or stretching one installation with conventions and hope. ByteContent starts from the other end: one installation can serve a single workspace or multiple workspaces isolated by PostgreSQL row-level security.</p>
 <h2>What is in the first release</h2>
 <ul>
   <li><strong>Schema builder.</strong> Create entities and fields in the Admin Studio; forms, lists and validation follow automatically.</li>
@@ -34,7 +34,7 @@ const posts: Post[] = [
 <h2>Open source, MIT licensed</h2>
 <p>ByteContent is released under the MIT License. Use it for client work, inside your product or as the base of your own platform. We will fund development through the marketplace, paid plugins and a hosted cloud offering.</p>
 <h2>What comes next</h2>
-<p>We are working on a one-command installer (<code>npx create-bytecontent</code>) that works with npm, pnpm, yarn and bun, and on the marketplace for free and paid plugins. Follow along in the <a href="/changelog/">changelog</a>.</p>
+<p>You can now install the self-hosted beta with <code>npx create-bytecontent@0.1.7 my-cms</code>. See the <a href="/docs/installation/">installation guide</a> and <a href="/changelog/#v0.1.7">release notes</a>. The paid marketplace and hosted Cloud are planned.</p>
 `,
   },
   {
@@ -51,7 +51,7 @@ const posts: Post[] = [
 <h2>A marketplace needs a clear licence</h2>
 <p>We want plugin authors to be able to build free and paid plugins, open or closed source, without asking a lawyer whether linking against the core changes their licence. MIT makes that question simple.</p>
 <h2>How we sustain the project</h2>
-<p>ByteRings earns from paid plugins and templates, support, and a hosted cloud. The core stays free and open. The names ByteContent and ByteRings, and the logos, remain trademarks so that users can tell the official project from forks.</p>
+<p>ByteRings plans to offer paid plugins and templates, support, and hosted Cloud. The core stays free and open. The names ByteContent and ByteRings, and the logos, remain trademarks so that users can tell the official project from forks.</p>
 `,
   },
   {

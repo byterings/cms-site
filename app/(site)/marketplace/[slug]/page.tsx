@@ -35,7 +35,7 @@ export default async function ListingPage({ params }: { params: Promise<Params> 
   const available = listing.status === 'available';
   const notifyHref = siteConfig.contact.email
     ? `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(`Notify me: ${listing.name}`)}`
-    : `${siteConfig.repository}/discussions`;
+    : null;
 
   return (
     <div className="container listing-page">
@@ -93,10 +93,12 @@ export default async function ListingPage({ params }: { params: Promise<Params> 
             <p>{listing.install}</p>
           ) : (
             <p>
-              This {listing.kind} is not released yet. When it is, you will be able to install it from the Admin Studio
-              or with the <code>bytecontent</code> CLI.
+              This {listing.kind} is a preview. Installation details will be available when it is released.
             </p>
           )}
+          {listing.releaseCatalog ? (
+            <p><a href={listing.releaseCatalog}>View the official release catalog</a></p>
+          ) : null}
           {listing.docs ? (
             <p>
               <Link href={listing.docs}>Read the documentation →</Link>
@@ -118,10 +120,14 @@ export default async function ListingPage({ params }: { params: Promise<Params> 
                   Get started
                 </Link>
               ) : null
-            ) : (
-              <a className="button primary" href={notifyHref} rel="noopener">
-                <Icon name="bell" size={16} /> Notify me
+            ) : notifyHref ? (
+              <a className="button primary" href={notifyHref}>
+                <Icon name="bell" size={16} /> Request an update
               </a>
+            ) : (
+              <Link className="button primary" href="/changelog/">
+                View release updates
+              </Link>
             )}
           </div>
           <dl className="listing-facts">

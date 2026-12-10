@@ -3,15 +3,15 @@ title: Quickstart
 description: Install ByteContent on your machine, create the first administrator and build your first content type.
 -->
 <h1>Quickstart</h1>
-<p class="lead">Run the platform locally, create your administrator account and publish your first record in about ten minutes.</p>
+<p class="lead">Run the platform locally, create your administrator account and create your first content type. For an editable Docker project, start with the <a href="./installation.html">installation guide</a>.</p>
 
 <h2>Prerequisites</h2>
 <table>
   <thead><tr><th>Tool</th><th>Version</th><th>Notes</th></tr></thead>
   <tbody>
-    <tr><td>Node.js</td><td>22 or newer (24 LTS recommended)</td><td><a href="https://nodejs.org">nodejs.org</a></td></tr>
+    <tr><td>Node.js</td><td>24 recommended</td><td><a href="https://nodejs.org">nodejs.org</a></td></tr>
     <tr><td>pnpm</td><td>10</td><td><code>npm install -g pnpm@10</code></td></tr>
-    <tr><td>PostgreSQL</td><td>16 or newer</td><td>Docker, a native install, or the bundled Windows script</td></tr>
+    <tr><td>PostgreSQL</td><td>17</td><td>Docker, a native install, or the bundled Windows script</td></tr>
     <tr><td>Git</td><td>any recent</td><td></td></tr>
   </tbody>
 </table>
@@ -19,9 +19,10 @@ description: Install ByteContent on your machine, create the first administrator
 <h2>1. Get the code</h2>
 
 ```bash
-git clone https://github.com/byterings/bytecontent.git
+git clone --branch v0.1.7 --depth 1 https://github.com/byterings/byteringscms.git bytecontent
 cd bytecontent
 pnpm install
+pnpm --filter @byterings-dev/api db:generate
 ```
 
 <h2>2. Start PostgreSQL</h2>
@@ -38,7 +39,8 @@ docker compose up -d
 <p>Install PostgreSQL, then create the application role and databases with the superuser connection:</p>
 
 ```bash
-ADMIN_DATABASE_URL=postgresql://postgres:<password>@localhost:5432/postgres pnpm db:setup-local
+ADMIN_DATABASE_URL='postgresql://postgres:<password>@localhost:5432/postgres' \
+APP_DB_PASSWORD='<app-role-password>' pnpm db:setup-local
 ```
 
 <h3>Windows without administrator rights</h3>
@@ -61,7 +63,7 @@ cp apps/api/.env.example apps/api/.env
 cp apps/admin/.env.example apps/admin/.env.local
 ```
 
-<p>The defaults work for local development. See <a href="./configuration.html">Configuration</a> for every option.</p>
+<p>The defaults match the local Docker database. If you set a different application database password, update <code>DATABASE_URL</code> in <code>apps/api/.env</code>. See <a href="./configuration.html">Configuration</a> for every option.</p>
 
 <h2>4. Build, migrate and run</h2>
 

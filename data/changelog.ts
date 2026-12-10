@@ -1,36 +1,60 @@
-/** Release notes (static for now). */
+import { siteConfig } from '@/site.config';
+
+/** ByteContent release highlights. */
 export interface Release {
   version: string;
   date: string | null;
   title: string;
   status: 'released' | 'upcoming';
+  url?: string;
   groups: { title: string; items: string[] }[];
 }
 
 export const releases: Release[] = [
   {
+    version: siteConfig.releaseVersion,
+    date: '2026-12-08',
+    title: 'Self-hosted beta',
+    status: 'released',
+    url: `${siteConfig.repository}/releases/tag/v${siteConfig.releaseVersion}`,
+    groups: [
+      {
+        title: 'Installation',
+        items: [
+          'The published installer creates an editable Docker project locally or pulls versioned Linux x86-64 images in server mode.',
+          'The guided native installer checks PostgreSQL before the first migration.',
+          'Server installations default invitation and password reset links to the configured HTTPS domain.',
+        ],
+      },
+      {
+        title: 'SDK and plugins',
+        items: [
+          'The TypeScript SDK adds createPublicClient for typed, anonymous reads of published content.',
+          'The official CMS publishing helpers plugin is available in the versioned release catalog.',
+        ],
+      },
+    ],
+  },
+  {
     version: 'Next',
     date: null,
-    title: 'Installer and marketplace',
+    title: 'Hosted Cloud and marketplace',
     status: 'upcoming',
     groups: [
       {
         title: 'Planned',
         items: [
-          'npx create-bytecontent installer for npm, pnpm, yarn and bun',
-          'Interactive database setup with a connection check and clear warnings',
-          'bytecontent CLI: dev, start, setup, migrate, doctor, backup and restore',
-          'One .env file at the project root',
-          'Marketplace for free and paid plugins and templates',
-          'Plugin SDK package (@bytecontent/plugin-sdk)',
+          'ByteContent Cloud managed hosting',
+          'Public publisher submissions and marketplace purchases',
         ],
       },
     ],
   },
   {
     version: '0.1.0',
-    date: '2026-11-16',
+    date: '2026-12-02',
     title: 'Developer preview',
+    url: `${siteConfig.repository}/tree/v0.1.0`,
     status: 'released',
     groups: [
       {

@@ -53,6 +53,10 @@ description: How to use the Admin Studio: schema builder, content, media, member
   <li><strong>Trash:</strong> deleted records go to the trash. Admins tick <em>Show deleted</em> to restore them or delete them permanently.</li>
 </ul>
 
+<h2>Publishing and revisions</h2>
+<p>For an entity with a publish field, use <strong>Publish</strong> to make a snapshot of the saved record public. Later edits stay private until you publish them. Use <strong>Revision history</strong> to restore an earlier version as a new working version.</p>
+<p>Enable <strong>Require approval before publishing</strong> in the entity settings to send saved versions for review. Approval applies to the version reviewed. To publish at a specific time, schedule an approved version and configure the <a href="./deployment.html#schedule-maintenance">scheduled publishing job</a> on your server.</p>
+
 <h2>Media library</h2>
 <p><strong>Media</strong> shows every uploaded file. Click <strong>Upload</strong> or drag files onto the page. Click a file to set its <em>alternative text</em> (important for accessibility and SEO), rename it, open it or delete it.</p>
 <p>Allowed types: PNG, JPEG, GIF, WebP, MP4, WebM, MP3, WAV, OGG, PDF, plain text and CSV, up to 10 MB by default. SVG is not accepted, because SVG files can contain scripts.</p>

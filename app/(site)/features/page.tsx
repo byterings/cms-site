@@ -62,6 +62,7 @@ function Feature({
 const FIELD_TYPES = [
   'Text',
   'Long text',
+  'Rich text',
   'Integer',
   'Decimal',
   'Boolean',
@@ -78,8 +79,7 @@ export default function FeaturesPage() {
     <>
       <PageHero eyebrow="Features" title="One platform for content, from schema to production">
         <p>
-          ByteContent combines a visual schema builder, fast APIs, real multi-tenancy and the operational tools you
-          need to run content for one site or thousands.
+          ByteContent combines visual content modeling, publishing workflows, REST APIs, and tools to run isolated workspaces.
         </p>
         <nav className="pill-nav" aria-label="Features on this page">
           <a href="#modeling">Content modeling</a>
@@ -159,7 +159,7 @@ export default function FeaturesPage() {
           title="Real isolation between workspaces"
           points={[
             'PostgreSQL row-level security on tenant data',
-            'Members with four roles: viewer, editor, admin, owner',
+            'Built-in roles and owner-managed custom permission bundles',
             'Platform admins provision workspaces',
             'Per-workspace quotas and usage',
           ]}
@@ -179,7 +179,7 @@ export default function FeaturesPage() {
           points={[
             'Local disk or S3, R2, MinIO and other S3-compatible storage',
             'Content-type sniffing on upload',
-            'Alt text and metadata',
+            'Folders, tags, alt text and image variants',
             'Public file URLs for published content only',
           ]}
           visual={<Screenshot src="/screenshots/media.png" alt="Media library with uploaded images" />}
@@ -194,7 +194,9 @@ export default function FeaturesPage() {
           eyebrow="Templates"
           title="Start from a template, upgrade without fear"
           points={[
-            'CMS starter: articles, pages, categories, tags, authors',
+            'CMS starter with articles, pages, categories, tags and authors',
+            'Published snapshots keep draft edits private until republished',
+            'Revision restore, optional approval and scheduled publication',
             'Preview every upgrade before applying it',
             'Your own customisations are kept',
             'Upgrade history per workspace',
@@ -213,7 +215,7 @@ export default function FeaturesPage() {
           title="Extend behaviour with trusted plugins"
           reverse
           points={[
-            'Hooks before and after create, update and delete',
+            'Before-hooks for create and update, after-hooks for create, update and delete',
             'Capabilities declared in a manifest',
             'Plugin changes are validated like user input',
             'Enable per workspace, with audit events',
@@ -234,8 +236,8 @@ module.exports = { register };`}
           }
           link={{ href: '/docs/build-a-plugin/', label: 'Build a plugin' }}
         >
-          Add automation and integrations with plugins, install them from the <Link href="/marketplace/">marketplace</Link>,
-          or publish your own — free or paid.
+          Install the <Link href="/marketplace/cms-publishing/">official publishing plugin</Link> from the release catalog
+          or build a trusted plugin for your own installation.
         </Feature>
 
         <Feature
@@ -244,7 +246,8 @@ module.exports = { register };`}
           eyebrow="SDK & CLI"
           title="Developer tools that respect your workflow"
           points={[
-            'Typed TypeScript SDK for Node.js, Bun, Deno and edge runtimes',
+            'Typed SDK for Node.js 24 and later',
+            'Anonymous SDK client for published content',
             'Generate TypeScript types from your entities',
             'Export, diff and push the schema from Git',
             'Destructive changes need an explicit flag',
@@ -289,7 +292,7 @@ Applied 3 change(s).`}
           id="operations"
           icon="server"
           eyebrow="Operations"
-          title="Ready for production"
+          title="Operate your own installation"
           points={[
             'Docker images and Compose with automatic HTTPS',
             'Structured JSON logs with request ids',
@@ -308,12 +311,11 @@ node scripts/backup.mjs --database-url "$DATABASE_URL" \\
           }
           link={{ href: '/docs/deployment/', label: 'Deployment guide' }}
         >
-          Run ByteContent on a single VPS or your own cloud. Everything you need to operate it safely is included and
-          documented.
+          Run the self-hosted beta with prebuilt Linux x86-64 Docker images or deploy from a native checkout.
         </Feature>
       </div>
 
-      <CtaBand title="See it for yourself">Install ByteContent locally in a few minutes.</CtaBand>
+      <CtaBand title="See it for yourself">Create an editable local project with Docker Compose.</CtaBand>
     </>
   );
 }
