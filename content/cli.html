@@ -7,20 +7,25 @@ description: Keep your content model in Git with the bytecontent CLI - export, d
 <p class="lead">The <code>bytecontent</code> CLI keeps your content model in version control. Export the schema to JSON files, review changes in pull requests, and push them to any environment with a preview first.</p>
 
 <h2>Setup</h2>
-<p>Build the workspace once (<code>pnpm build</code>), then run the CLI with Node.js:</p>
+<p>Install the published CLI with Node.js 24 or later:</p>
 
 ```bash
-node packages/cli/dist/index.js --help
+npm install --global @byterings-dev/cli@0.1.7
+bytecontent --help
 ```
 
-<p>Connect it with environment variables or flags:</p>
+<p>From a source checkout, run <code>node packages/cli/dist/index.js</code> after <code>pnpm build</code>. For schema commands, connect to your workspace with environment variables or flags:</p>
 
 ```bash
 export BYTECONTENT_URL=https://cms.example.com
 export BYTECONTENT_API_KEY=bcms_xxxxxxxx_secret   # scopes: metadata:read, metadata:write
 ```
 
-<h2>Commands</h2>
+<h2>Installation and plugins</h2>
+<p>Run <code>bytecontent version</code> to see the CLI and platform versions. Run <code>bytecontent doctor --json</code> inside an installation to check runtime support, installation files, Docker, API readiness and plugin integrity.</p>
+<p>Use <code>bytecontent marketplace:search</code> or <code>bytecontent marketplace:show cms-publishing</code> to inspect the release catalog. The <a href="./templates-plugins.html#plugins">plugin guide</a> covers installation and the <a href="./deployment.html#updating">deployment guide</a> covers updates.</p>
+
+<h2>Schema commands</h2>
 <table>
   <thead><tr><th>Command</th><th>Description</th></tr></thead>
   <tbody>

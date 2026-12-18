@@ -1,9 +1,9 @@
 <!--
 title: Field types
-description: The 11 field types, their settings, stored values and filter operators.
+description: The 12 field types, their settings, stored values and filter operators.
 -->
 <h1>Field types</h1>
-<p class="lead">Every field has one of eleven types. The type decides the input in the Admin Studio, how values are validated and stored, how they look in the API, and which filters work on them.</p>
+<p class="lead">Every field has one of twelve types. The type decides the input in the Admin Studio, how values are validated and stored, how they look in the API, and which filters work on them.</p>
 
 <h2>Overview</h2>
 <table>
@@ -11,6 +11,7 @@ description: The 11 field types, their settings, stored values and filter operat
   <tbody>
     <tr><td><code>text</code></td><td>string</td><td>✓</td><td>✓</td><td>eq, ne, in, contains, startsWith, isNull</td></tr>
     <tr><td><code>longtext</code></td><td>string</td><td></td><td></td><td>contains, isNull</td></tr>
+    <tr><td><code>richtext</code></td><td>structured document</td><td></td><td></td><td>isNull</td></tr>
     <tr><td><code>integer</code></td><td>number</td><td>✓</td><td>✓</td><td>eq, ne, gt, gte, lt, lte, in, isNull</td></tr>
     <tr><td><code>decimal</code></td><td>string, e.g. <code>"19.90"</code></td><td>✓</td><td>✓</td><td>eq, ne, gt, gte, lt, lte, in, isNull</td></tr>
     <tr><td><code>boolean</code></td><td>true / false</td><td></td><td>✓</td><td>eq, ne, isNull</td></tr>
@@ -37,6 +38,13 @@ description: The 11 field types, their settings, stored values and filter operat
 
 <h2>Long text</h2>
 <p>Multi-line text such as article bodies. Settings: <code>maxLength</code> (default 100,000; up to 1,000,000) and <code>markdown</code> (a hint for editors and frontends that the content is Markdown).</p>
+
+<h2>Rich text</h2>
+<p>Stores a document with structured blocks for paragraphs, headings, quotes and lists. Set <code>maxBlocks</code> (default 100) and <code>maxTextLength</code> (default 100,000 characters) to control the size of the document.</p>
+
+```json
+{ "type": "doc", "blocks": [{ "type": "paragraph", "text": "Hello, world." }] }
+```
 
 <h2>Integer and decimal</h2>
 <ul>

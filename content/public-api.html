@@ -10,10 +10,10 @@ description: Deliver published content to websites and apps without authenticati
 <p>A record is returned only when all of these are true:</p>
 <ol>
   <li>Its entity has <strong>Allow anonymous read access</strong> enabled (entity settings → Public API).</li>
-  <li>If the entity has a <strong>publish field</strong>, the record's value matches the <strong>published when</strong> value, for example <code>status = published</code>.</li>
+  <li>If the entity has a <strong>publish field</strong>, the record has a published snapshot. New draft edits stay private until the record is published again.</li>
   <li>The record is not in the trash.</li>
 </ol>
-<p>Only fields marked <strong>Visible in public API</strong> are included. Everything else, including internal fields, drafts and other entities, returns <code>404</code>, exactly as if it didn't exist.</p>
+<p>Responses include only fields marked <strong>Visible in public API</strong>. A direct request for an unavailable record or entity returns <code>404</code>. Use the <a href="./sdk.html#read-published-content">public SDK client</a> for typed reads.</p>
 
 <h2>Endpoints</h2>
 <p>The workspace is identified by its <strong>slug</strong> in the URL:</p>

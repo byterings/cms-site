@@ -9,10 +9,10 @@ layout: home
   <p class="lead">
     ByteContent is an open-source, multi-tenant, metadata-driven platform. Define your content types
     in the Admin Studio, and get validated storage, permissions, a REST API, a public content API and
-    a typed SDK instantly. Self-host it, or run it as SaaS from the same codebase.
+    a typed SDK. The current release is a self-hosted beta.
   </p>
   <div class="buttons">
-    <a class="button primary" href="./quickstart.html">Get started →</a>
+    <a class="button primary" href="./installation.html">Get started →</a>
     <a class="button" href="./concepts.html">Core concepts</a>
     <a class="button" href="./rest-api.html">API reference</a>
   </div>
@@ -21,7 +21,7 @@ layout: home
 <h2>What you get</h2>
 <div class="cards">
   <a class="card" href="./admin-studio.html"><span class="icon">🧩</span><span class="card-title">Schema builder</span><p>Create entities and fields in the browser. Forms and lists are generated from your definitions.</p></a>
-  <a class="card" href="./field-types.html"><span class="icon">🔤</span><span class="card-title">11 field types</span><p>Text, long text, numbers, decimals, booleans, dates, selects, relations and media, with validation.</p></a>
+  <a class="card" href="./field-types.html"><span class="icon">🔤</span><span class="card-title">12 field types</span><p>Use text, numbers, dates, relations, media and structured rich text, with validation.</p></a>
   <a class="card" href="./rest-api.html"><span class="icon">🔌</span><span class="card-title">REST API + OpenAPI</span><p>Filtering, sorting, search, pagination and relation expansion, documented with OpenAPI 3.1.</p></a>
   <a class="card" href="./public-api.html"><span class="icon">🌍</span><span class="card-title">Headless delivery</span><p>Publish content to any website or app through the anonymous, read-only public API.</p></a>
   <a class="card" href="./concepts.html#tenants"><span class="icon">🏢</span><span class="card-title">Multi-tenant</span><p>Isolated workspaces enforced in code and by PostgreSQL row-level security.</p></a>
@@ -63,7 +63,7 @@ layout: home
   <tbody>
     <tr><td>API</td><td>Node.js, NestJS, TypeScript, Prisma</td></tr>
     <tr><td>Admin Studio</td><td>Next.js, React, Tailwind CSS, TanStack Query</td></tr>
-    <tr><td>Database</td><td>PostgreSQL 16+ (JSONB records, row-level security)</td></tr>
+    <tr><td>Database</td><td>PostgreSQL 17 (JSONB records, row-level security)</td></tr>
     <tr><td>Media storage</td><td>Local disk or any S3-compatible service (S3, R2, MinIO)</td></tr>
     <tr><td>Deployment</td><td>Docker Compose with Caddy (automatic HTTPS), or native Node.js</td></tr>
   </tbody>

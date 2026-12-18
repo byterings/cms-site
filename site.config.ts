@@ -5,8 +5,9 @@ export const siteConfig = {
   company: 'ByteRings',
   tagline: 'The open-source headless CMS for multi-tenant content platforms.',
   description:
-    'ByteContent is an open-source, metadata-driven headless CMS by ByteRings. Model content in the browser, deliver it through a typed REST API, and run one tenant or thousands on PostgreSQL.',
-  repository: 'https://github.com/byterings/bytecontent',
+    'ByteContent is an open-source, metadata-driven headless CMS by ByteRings. Model content in the browser, deliver it through a typed REST API, and run a single workspace or multiple isolated workspaces on PostgreSQL.',
+  repository: 'https://github.com/byterings/byteringscms',
+  releaseVersion: '0.1.7',
   /** Public URL of the published site (canonical links); optional. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? '',
   /** Contact and social links: shown only when set. */

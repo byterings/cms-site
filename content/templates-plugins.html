@@ -61,7 +61,19 @@ GET  /api/v1/admin/templates/{id}/upgrades     # history, including failures
 ```
 
 <h2 id="plugins">Plugins</h2>
-<p>Plugins are <strong>trusted code installed on the server</strong> by an administrator, in a folder inside <code>PLUGINS_DIR</code> (<code>plugins/</code> in the repository). They are never uploaded through the UI. Each workspace enables the plugins it wants under <strong>Templates &amp; plugins</strong>.</p>
+<p>Plugins are <strong>trusted code installed on the server</strong>. Each workspace enables loaded plugins under <strong>Templates &amp; plugins</strong>.</p>
+
+<h3>Install and verify a plugin</h3>
+<p>For a native checkout configured with the guided installer or a prebuilt Docker server, use the CLI to inspect the release catalog and install the official plugin if needed. The editable Docker project already includes the plugin.</p>
+
+```bash
+bytecontent marketplace:show cms-publishing
+bytecontent marketplace:install cms-publishing 1.0.0
+bytecontent plugins:verify
+```
+
+<p>The CLI verifies the artifact digest and looks for passing compatibility evidence for the installed platform and deployment. To install reviewed local source, use <code>bytecontent plugin:install &lt;directory&gt;</code>. The CLI restarts the API for prebuilt Docker servers. For a native checkout or editable Docker project, <a href="./build-a-plugin.html#5-install-and-enable-it">restart the API</a> before enabling the plugin in Studio.</p>
+<p>See the <a href="site:/marketplace/cms-publishing/">official Publishing helpers listing</a> for release information.</p>
 
 <h3>Manifest: <code>plugin.json</code></h3>
 
@@ -109,7 +121,7 @@ module.exports = { register };
   <li>Throwing an error rejects the change with <code>422 PLUGIN_REJECTED</code> and your message.</li>
   <li>Hooks have a time limit (<code>PLUGIN_HOOK_TIMEOUT_MS</code>, default 2 s). A slow hook returns <code>503 PLUGIN_TIMEOUT</code>.</li>
   <li><strong>After-hooks</strong> run after the change is saved. Their errors are logged and never affect the request.</li>
-  <li>Plugins only receive record data. They get no database access and never see other workspaces.</li>
+  <li>Hook inputs are scoped to the record event. The plugin code itself has the privileges of the API process.</li>
 </ul>
 
 <div class="callout warn">

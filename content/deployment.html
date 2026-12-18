@@ -8,38 +8,19 @@ description: Install ByteContent on a server with Docker Compose and automatic H
 
 <h2>Requirements</h2>
 <ul>
-  <li>A Linux server with Docker Engine 24+ and Docker Compose v2 (2 vCPU and 2 GB RAM are enough to start).</li>
+  <li>A Linux x86-64 server with Node.js 24 or later, Docker Engine and Compose v2.</li>
   <li>A domain name pointing to the server, for example <code>cms.example.com</code>.</li>
   <li>Ports 80 and 443 open.</li>
 </ul>
 
 <h2>Install with Docker Compose</h2>
-<ol class="steps">
-  <li><p>Get the code and create the settings file:</p>
+<p>Run the server installer and enter the public domain when prompted. The installer generates <code>.env.production</code>, pulls the versioned images, starts the services and guides first-administrator setup.</p>
 
 ```bash
-git clone https://github.com/byterings/bytecontent.git
-cd bytecontent
-cp .env.production.example .env.production
+npx create-bytecontent@0.1.7 my-cms --mode server
 ```
-  </li>
-  <li><p>Edit <code>.env.production</code>. Set <code>DOMAIN</code> and replace every password and token. Generate secrets with <code>openssl rand -base64 32</code>.</p></li>
-  <li><p>Start everything:</p>
 
-```bash
-docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
-```
-  </li>
-  <li><p>Complete first-run setup (the <code>SETUP_TOKEN</code> protects it):</p>
-
-```bash
-curl -X POST https://cms.example.com/api/v1/setup \
-  -H 'content-type: application/json' -H "x-setup-token: $SETUP_TOKEN" \
-  -d '{"tenantName":"Acme","tenantSlug":"acme","name":"Ada","email":"ada@acme.com","password":"a long password"}'
-```
-  </li>
-  <li><p>Sign in at <code>https://cms.example.com/login</code>.</p></li>
-</ol>
+<p>Sign in at <code>https://cms.example.com/login</code> using the domain you configured. Server mode uses that HTTPS origin for invitation and password reset links. Set <code>APP_PUBLIC_URL</code> if those links should use a different origin.</p>
 
 <h3>What runs</h3>
 <table>
@@ -71,6 +52,14 @@ docker compose --env-file .env.production -f docker-compose.prod.yml exec \
 ```
 
 <p>It removes expired sessions, prunes old audit events and purges the trash. See <a href="./maintenance-monitoring.html">Maintenance &amp; monitoring</a>.</p>
+<p>Run a separate frequent job, typically once per minute, to publish due records:</p>
+
+```bash
+docker compose --env-file .env.production -f docker-compose.prod.yml run --rm \
+  --entrypoint node maintenance dist/cli/publish-due.js
+```
+
+<p>For a native deployment, run <code>pnpm --filter @byterings-dev/api cli:publish-due</code> with the API environment configured.</p>
 
 <h2>Media storage</h2>
 <p>By default, uploads are stored in the <code>media</code> Docker volume. To use S3, Cloudflare R2 or MinIO instead, set in <code>.env.production</code>:</p>
@@ -85,27 +74,7 @@ S3_SECRET_ACCESS_KEY=...
 ```
 
 <h2>Native install (without Docker)</h2>
-<ol class="steps">
-  <li>Install Node.js 22+ (24 LTS recommended), pnpm 10 and PostgreSQL 16+.</li>
-  <li><p>Create the application role and database, build and migrate:</p>
-
-```bash
-pnpm install
-ADMIN_DATABASE_URL=postgresql://postgres:<pw>@localhost:5432/postgres \
-APP_DB_PASSWORD='<strong password>' pnpm db:setup-local
-cp apps/api/.env.example apps/api/.env      # set DATABASE_URL, NODE_ENV=production, SETUP_TOKEN …
-pnpm build && pnpm db:deploy
-```
-  </li>
-  <li><p>Run the two processes (use systemd or pm2 to keep them running):</p>
-
-```bash
-node apps/api/dist/main.js                                              # :4000
-API_URL=http://localhost:4000 pnpm --filter @bytecontent/admin start   # :3000
-```
-  </li>
-  <li>Put a TLS reverse proxy (Caddy or nginx) in front of port 3000 and set <code>TRUST_PROXY=true</code> on the API.</li>
-</ol>
+<p>Follow the <a href="./installation.html#native-checkout">native checkout instructions</a> for Node.js 24, pnpm 10 and PostgreSQL 17. For a public deployment, supervise both application processes and put a TLS reverse proxy in front of Admin Studio. Set <code>TRUST_PROXY=true</code> and <code>COOKIE_SECURE=true</code> in the API configuration.</p>
 
 <div class="callout warn">
   <strong>Before going live</strong>
@@ -118,9 +87,5 @@ API_URL=http://localhost:4000 pnpm --filter @bytecontent/admin start   # :3000
 </div>
 
 <h2>Updating</h2>
-<ol class="steps">
-  <li>Take a <a href="./backup-restore.html">backup</a>.</li>
-  <li><code>git pull</code>, then run <code>docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build</code>. Migrations run automatically when the API starts.</li>
-  <li>Check <code>https://cms.example.com/api/v1/health/ready</code>.</li>
-</ol>
-<p>Migrations are forward-only. To roll back, restore the backup into a new database and deploy the previous version.</p>
+<p>For a prebuilt Docker deployment using local media storage, run <code>bytecontent update --mode docker --version &lt;release&gt;</code> from the installation directory during a maintenance window. Install the <a href="./cli.html#setup">published CLI</a> first. The updater checks the target release report, asks before downtime and migrations, and backs up the database and media before starting the new version.</p>
+<p>A database migration can require restoring the pre-update backup even if the previous image starts. For native checkouts and installations using object storage, follow the <a href="https://github.com/byterings/byteringscms/blob/v0.1.7/docs/operations/upgrades.md">manual upgrade procedure</a>. See <a href="./backup-restore.html">Backup and restore</a> for recovery.</p>

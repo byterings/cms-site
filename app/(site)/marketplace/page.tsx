@@ -7,7 +7,7 @@ import { allListings } from '@/data/marketplace';
 
 export const metadata: Metadata = {
   title: 'Marketplace',
-  description: 'Free and paid plugins and templates for ByteContent: SEO, webhooks, localization, media, commerce, security and more.',
+  description: 'Find the official ByteContent publishing plugin, the Headless CMS template, and previews of planned extensions.',
   alternates: { canonical: '/marketplace/' },
 };
 
@@ -18,15 +18,14 @@ export default function MarketplacePage() {
     <>
       <PageHero eyebrow="Marketplace" title="Plugins and templates for ByteContent">
         <p>
-          Add SEO, workflows, integrations and complete starters to your workspace. Free and paid, from ByteRings and
-          the community.
+          Explore the official publishing plugin, the Headless CMS template, and previews of future extensions.
         </p>
         <div className="buttons">
           <a className="button primary" href="#browse">
             Browse all
           </a>
           <Link className="button" href="/marketplace/publish/">
-            <Icon name="upload" size={16} /> Publish your plugin
+            <Icon name="upload" size={16} /> Publisher information
           </Link>
         </div>
       </PageHero>
@@ -35,8 +34,8 @@ export default function MarketplacePage() {
         <div className="notice">
           <Icon name="sparkles" size={20} />
           <p>
-            <strong>The marketplace is opening soon.</strong> Items marked “Available” ship with ByteContent today. Others
-            are previews of what is coming; prices are indicative until launch.
+            <strong>Marketplace preview.</strong> The official plugin and CMS template are available now. Public submissions
+            and checkout are planned. Prices on preview listings are indicative.
           </p>
         </div>
 
@@ -58,13 +57,12 @@ export default function MarketplacePage() {
           <div>
             <h2>Build for the ByteContent ecosystem</h2>
             <p>
-              Publish free or paid plugins and templates, reach every ByteContent team, and keep the majority of every
-              sale.
+              Build and test a plugin for your own installation. The publisher page describes the planned submission workflow.
             </p>
           </div>
           <div className="buttons">
             <Link className="button primary" href="/marketplace/publish/">
-              Become a publisher
+              Read about publishing
             </Link>
             <Link className="button" href="/docs/build-a-plugin/">
               Build a plugin

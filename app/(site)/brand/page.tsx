@@ -132,7 +132,7 @@ export default function BrandPage() {
             </li>
             <li>
               The CLI and npm packages are lower case: <code>bytecontent</code>, <code>create-bytecontent</code>,{' '}
-              <code>@bytecontent/sdk</code>.
+              <code>@byterings-dev/sdk</code>.
             </li>
             <li>
               Plugins may say “for ByteContent”, but should not use ByteContent or ByteRings as part of their own name or

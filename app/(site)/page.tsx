@@ -11,15 +11,14 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const SDK_EXAMPLE = `import { createClient } from '@bytecontent/sdk';
+const SDK_EXAMPLE = `import { createPublicClient } from '@byterings-dev/sdk';
 
-const cms = createClient({
-  baseUrl: process.env.CMS_URL,
-  apiKey: process.env.CMS_API_KEY,
+const cms = createPublicClient({
+  baseUrl: 'https://cms.example.com',
+  tenantSlug: 'acme',
 });
 
 const articles = await cms.records<Article>('article').list({
-  filter: { status: 'published' },
   sort: ['-publishedAt'],
   expand: ['author'],
 });`;
@@ -57,16 +56,15 @@ export default function HomePage() {
         <div className="hero-glow" aria-hidden="true" />
         <div className="container hero-grid">
           <div className="hero-copy">
-            <Link className="hero-pill" href="/blog/introducing-bytecontent/">
-              <span className="badge brand">New</span> Introducing ByteContent <Icon name="arrowRight" size={14} />
+            <Link className="hero-pill" href={`/changelog/#v${siteConfig.releaseVersion}`}>
+              <span className="badge brand">v{siteConfig.releaseVersion}</span> Self-hosted beta <Icon name="arrowRight" size={14} />
             </Link>
             <h1>
               The headless CMS for <span className="gradient-text">every team you serve</span>
             </h1>
             <p className="hero-lead">
               ByteContent is an open-source, metadata-driven headless CMS. Model content in the browser, deliver it
-              through a typed REST API, and run one workspace or thousands — isolated by PostgreSQL row-level
-              security.
+              through a typed REST API, and run one or more workspaces with PostgreSQL row-level security.
             </p>
             <div className="buttons">
               <Link className="button primary large" href="/docs/installation/">
@@ -78,7 +76,7 @@ export default function HomePage() {
             </div>
             <div className="hero-install">
               <div className="hero-install-label">
-                Create a project <span className="badge soon">Installer coming soon</span>
+                <Link className="text-link" href="/docs/installation/">Create a local Docker project</Link>
               </div>
               <CodeTabs tabs={INSTALL_TABS} group="pm" />
             </div>
@@ -87,7 +85,7 @@ export default function HomePage() {
                 <Icon name="check" size={16} /> MIT licensed
               </li>
               <li>
-                <Icon name="check" size={16} /> Self-host anywhere
+                <Icon name="check" size={16} /> Self-host with Docker
               </li>
               <li>
                 <Icon name="check" size={16} /> PostgreSQL
@@ -117,8 +115,7 @@ export default function HomePage() {
       <section className="section">
         <div className="container">
           <SectionHeader eyebrow="Features" title="Everything a content platform needs, in one product">
-            From the schema builder to backups, ByteContent covers the full lifecycle of content — for one site or a
-            platform of thousands.
+            Model content, manage editorial workflows, and deliver published records to your sites and apps.
           </SectionHeader>
           <div className="feature-grid">
             <FeatureCard icon="layers" title="Visual schema builder" href="/features/#modeling">
@@ -137,7 +134,7 @@ export default function HomePage() {
               Install a complete content model in one click and upgrade it safely later.
             </FeatureCard>
             <FeatureCard icon="plug" title="Plugins & marketplace" href="/marketplace/">
-              Extend ByteContent with free and paid plugins, or build your own with record hooks.
+              Install the official publishing plugin or build your own with record hooks.
             </FeatureCard>
             <FeatureCard icon="terminal" title="SDK & CLI" href="/features/#developers">
               A typed TypeScript client, schema-as-code and type generation for your entities.
@@ -157,8 +154,7 @@ export default function HomePage() {
               <span className="how-num">1</span>
               <h3>Install</h3>
               <p>
-                Run ByteContent on your machine, a VPS or Docker. Bring your own PostgreSQL — the installer asks for the
-                connection and checks it.
+                Create an editable local project with Docker Compose, or use the server installer for a domain with HTTPS.
               </p>
             </li>
             <li>
@@ -184,10 +180,9 @@ export default function HomePage() {
       <section className="section">
         <div className="container split">
           <div>
-            <SectionHeader eyebrow="Multi-tenancy" title="One installation. Thousands of isolated workspaces." center={false}>
+            <SectionHeader eyebrow="Multi-tenancy" title="Multiple isolated workspaces in one installation" center={false}>
               Agencies run every client site from one place. SaaS products give every customer their own content
-              space. ByteContent isolates each workspace in the application and again in PostgreSQL, so a bug in a
-              query can not leak another tenant&apos;s content.
+              space. ByteContent scopes tenant data in the API and enforces isolation in PostgreSQL with row-level security.
             </SectionHeader>
             <ul className="check-list">
               <li>
@@ -257,7 +252,7 @@ export default function HomePage() {
       <section className="section">
         <div className="container">
           <SectionHeader eyebrow="Admin Studio" title="A studio your editors will actually like">
-            Clean forms generated from your schema, relation pickers, a media library and a draft / published workflow.
+            Edit structured content, review changes, restore revisions, and schedule approved records for publication.
           </SectionHeader>
           <div className="shot-grid">
             <Screenshot src="/screenshots/record-edit.png" alt="Editing an article in the Admin Studio" />
@@ -269,7 +264,7 @@ export default function HomePage() {
       <section className="section alt">
         <div className="container">
           <SectionHeader eyebrow="Marketplace" title="Extend ByteContent with plugins and templates">
-            Free and paid plugins and starters from ByteRings and the community. Build your own and sell it.
+            Start with the Headless CMS template and the official publishing plugin. Paid listings are previews.
           </SectionHeader>
           <div className="listing-grid">
             {featured.map((listing) => (
@@ -280,8 +275,8 @@ export default function HomePage() {
             <Link className="button" href="/marketplace/">
               Browse the marketplace <Icon name="arrowRight" size={16} />
             </Link>
-            <Link className="button" href="/marketplace/publish/">
-              Publish a plugin
+            <Link className="button" href="/docs/build-a-plugin/">
+              Build a plugin
             </Link>
           </div>
         </div>
@@ -354,8 +349,7 @@ export default function HomePage() {
         <div className="container split">
           <div>
             <SectionHeader eyebrow="Open source" title="Yours to run, change and extend" center={false}>
-              ByteContent is MIT licensed. Self-host it, fork it, embed it in your product, or build a business on the
-              marketplace. No telemetry, no lock-in.
+              ByteContent is MIT licensed. Self-host it, fork it, embed it in your product, or extend it with a plugin.
             </SectionHeader>
             <div className="buttons">
               <a className="button" href={siteConfig.repository} rel="noopener">
@@ -384,7 +378,7 @@ export default function HomePage() {
             </div>
             <div>
               <Icon name="server" size={20} />
-              <h3>Production ready</h3>
+              <h3>Self-hosted deployment</h3>
               <p>Docker images, structured logs, health checks and automatic HTTPS.</p>
             </div>
           </div>
@@ -392,7 +386,7 @@ export default function HomePage() {
       </section>
 
       <CtaBand title="Start building with ByteContent">
-        Free and open source. Install it in minutes, deploy it anywhere.
+        Install the open-source beta locally or on your own server.
       </CtaBand>
     </>
   );

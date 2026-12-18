@@ -7,7 +7,7 @@ import { siteConfig } from '@/site.config';
 
 export const metadata: Metadata = {
   title: 'Publish your plugin',
-  description: 'Build free or paid plugins and templates for ByteContent and publish them on the marketplace.',
+  description: 'Build plugins for ByteContent and see the plans for public marketplace submissions.',
   alternates: { canonical: '/marketplace/publish/' },
 };
 
@@ -27,34 +27,32 @@ export default function PublishPage() {
     : `${siteConfig.repository}/discussions`;
   return (
     <>
-      <PageHero eyebrow="For developers" title="Publish on the ByteContent marketplace">
+      <PageHero eyebrow="For developers" title="Build plugins for ByteContent">
         <p>
-          Turn your integrations and starters into products. Publish free plugins to grow your reputation, or paid ones
-          to grow a business — on the open, MIT-licensed core.
+          Build and share trusted plugins for self-hosted installations. A marketplace submission and review process is planned.
         </p>
         <div className="buttons">
           <Link className="button primary" href="/docs/build-a-plugin/">
             Build your first plugin
           </Link>
           <a className="button" href={applyHref} rel="noopener">
-            Join the early publisher program
+            Discuss plugin development
           </a>
         </div>
       </PageHero>
 
       <section className="section">
         <div className="container">
-          <SectionHeader title="Why publish with ByteContent" />
+          <SectionHeader title="Develop on the open-source core" />
           <div className="feature-grid three">
-            <FeatureCard icon="heart" title="Free or paid, your choice">
-              Release under any licence. Paid plugins can be closed source — the MIT core makes that simple.
+            <FeatureCard icon="heart" title="Choose a licence">
+              Choose a licence for the plugin source you share.
             </FeatureCard>
             <FeatureCard icon="users" title="Reach every workspace">
-              One install can serve thousands of workspaces, and each one can enable your plugin.
+              Workspace administrators can enable installed plugins for their own workspace.
             </FeatureCard>
-            <FeatureCard icon="shield" title="Trusted by design">
-              Plugins declare capabilities up front and every submission is reviewed, so teams can install with
-              confidence.
+            <FeatureCard icon="shield" title="Declare capabilities">
+              Declare the hooks your plugin uses in its manifest. Operators review and approve plugin code before installing it.
             </FeatureCard>
           </div>
         </div>
@@ -63,7 +61,7 @@ export default function PublishPage() {
       <section className="section alt">
         <div className="container split">
           <div>
-            <SectionHeader eyebrow="How it works" title="From idea to listing" center={false} />
+            <SectionHeader eyebrow="Marketplace plans" title="From idea to listing" center={false} />
             <ol className="timeline">
               <li>
                 <strong>Build</strong>
@@ -71,15 +69,15 @@ export default function PublishPage() {
               </li>
               <li>
                 <strong>Submit</strong>
-                <p>Send your package, listing text, screenshots and pricing. Declare every capability you need.</p>
+                <p>Public submissions are planned. Prepare a manifest, setup instructions and compatibility information for your plugin.</p>
               </li>
               <li>
                 <strong>Review</strong>
-                <p>We check security, declared capabilities, compatibility and quality, and send feedback.</p>
+                <p>Publisher review and catalog moderation are planned.</p>
               </li>
               <li>
                 <strong>Publish & earn</strong>
-                <p>Your listing goes live. For paid items we handle checkout and licences; you receive payouts.</p>
+                <p>Public listings and checkout are planned. Today, you can share source for operators to review and install.</p>
               </li>
             </ol>
           </div>
@@ -122,7 +120,7 @@ export default function PublishPage() {
           </div>
           <p className="footnote">
             Revenue share, payouts and review times will be published with the final{' '}
-            <Link href="/legal/marketplace-terms/">marketplace terms</Link>. Authors receive the majority of every sale.
+            <Link href="/legal/marketplace-terms/">marketplace terms</Link>.
           </p>
         </div>
       </section>

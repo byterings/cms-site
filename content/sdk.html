@@ -4,12 +4,34 @@ nav: TypeScript SDK
 description: Use the typed TypeScript client to read and write records, manage entities and sync configuration.
 -->
 <h1>TypeScript SDK</h1>
-<p class="lead"><code>@bytecontent/sdk</code> is a small, typed client for the REST API. It works in Node.js 18+, Deno, Bun, edge runtimes and browsers.</p>
+<p class="lead"><code>@byterings-dev/sdk</code> is a small, typed client for the REST API. The published package supports Node.js 24 or later.</p>
 
-<h2>Create a client</h2>
+<h2>Install the SDK</h2>
+
+```bash
+npm install @byterings-dev/sdk@0.1.7
+```
+
+<h2>Read published content</h2>
+<p>Use <code>createPublicClient</code> to read published records without an API key. Set <code>tenantSlug</code> to your workspace slug and use the entity and public field keys from Admin Studio.</p>
 
 ```ts
-import { createClient } from '@bytecontent/sdk';
+import { createPublicClient } from '@byterings-dev/sdk';
+
+const publicCms = createPublicClient({
+  baseUrl: 'https://cms.example.com',
+  tenantSlug: 'acme',
+});
+
+const { data: articles } = await publicCms.records<{ title: string }>('article').list();
+```
+
+<p>The <a href="./public-api.html">public API guide</a> explains which fields and records the client can read.</p>
+
+<h2>Create an authenticated client</h2>
+
+```ts
+import { createClient } from '@byterings-dev/sdk';
 
 const cms = createClient({
   baseUrl: 'https://cms.example.com', // /api/v1 is added automatically
@@ -61,7 +83,7 @@ for await (const product of cms.iterate<Product>('product', { filter: { isActive
 <p>Failed requests throw <code>PlatformError</code> with the HTTP <code>status</code>, the stable <code>code</code> and optional <code>details</code>:</p>
 
 ```ts
-import { PlatformError } from '@bytecontent/sdk';
+import { PlatformError } from '@byterings-dev/sdk';
 
 try {
   await products.update(id, { price: '1.00' }, { version: 1 });

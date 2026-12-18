@@ -4,7 +4,7 @@ nav: Plugin SDK
 description: Reference for ByteContent plugins - the manifest, capabilities, hooks, payloads, errors and limits.
 -->
 <h1>Plugin SDK reference</h1>
-<p class="lead">The complete contract between ByteContent and a plugin. Types are exported from <code>@bytecontent/contracts</code> today and will move to the dedicated <code>@bytecontent/plugin-sdk</code> package.</p>
+<p class="lead">The complete contract between ByteContent and a plugin. Install <code>@byterings-dev/contracts</code> for manifest, hook and payload types.</p>
 
 <h2>Manifest</h2>
 <p>Every plugin folder contains a <code>plugin.json</code>:</p>
@@ -113,8 +113,8 @@ type AfterHookHandler = (payload: AfterHookPayload) => void | Promise<void>;
 
 <h2>Security model</h2>
 <ul>
-  <li>Only server administrators can install plugins, by placing them in the plugins folder. Workspaces can enable or disable installed plugins, nothing more.</li>
-  <li>Plugins run in the API process. Install only plugins you trust - review the code, or use plugins reviewed for the marketplace.</li>
+  <li>Server operators install plugins with the CLI, which records a version and digest in the lockfile. Workspace administrators can enable or disable loaded plugins.</li>
+  <li>Plugins run with the API process privileges. Review and trust the source before installing.</li>
   <li>Enabling and disabling a plugin is recorded in the audit log.</li>
 </ul>
 
